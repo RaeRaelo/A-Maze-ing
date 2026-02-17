@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.mypy_cache/
+.venv/
+env/
+*.whl
+*.tar.gz
+*.egg-info/
