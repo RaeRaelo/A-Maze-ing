@@ -43,12 +43,12 @@ class Color:
     # Background Colors (The Blocks)
     # 40=Black, 41=Red, 42=Green, 44=Blue, 47=White
     # We use "  " (double space) with a background color to make a square block
-    WALL = "\033[47m  \033[0m"      # White Block
-    PATH = "\033[40m  \033[0m"      # Empty Block
+    WALL: str = "\033[47m  \033[0m"      # White Block
+    PATH: str = "\033[40m  \033[0m"      # Empty Block
     START = "\033[42m  \033[0m"     # Green Block
     EXIT = "\033[41m  \033[0m"      # Red Block
     SOLUTION = "\033[44m  \033[0m"  # Blue Block
-    LOGO = "\033[100m  \033[0m"     # Bright Black Block
+    LOGO: str = "\033[100m  \033[0m"     # Bright Black Block
     # Cursor Movement (For animation)
     MOVE_HOME = "\033[H"
     # Eraser for extra text

@@ -1,9 +1,30 @@
+from typing import Optional, Set, Tuple
 from .constants import Wall, Color
 from .maze import Maze
 from .config import MazeConfig
 
 
-def display_solve(config: MazeConfig, solution: str) -> set[tuple[int, int]]:
+def display_solve(
+    config: MazeConfig, solution: Optional[str]
+) -> Set[Tuple[int, int]]:
+    """ Trace a maze solution path and return all visited coordinates.
+
+        Starting from the maze entry point, follows a series of
+        directional moves (N/S/E/W) to determine which cells are
+        visited along the solution path.
+
+        config (MazeConfig): Configuration object containing maze
+            properties, including the entry point coordinates.
+        solution (Optional[str]): A string of directional moves
+            ('N', 'S', 'E', 'W') representing the solution path.
+            If None or "todo", returns only the entry point.
+
+        Set[Tuple[int, int]]: A set of (x, y) coordinate tuples
+        representing all cells visited along the solution path,
+        including the entry point.
+        config: MazeConfig, solution: Optional[str]
+    """
+
     # Starting at entry point
     cx, cy = config.entry
 
@@ -33,7 +54,28 @@ def display_solve(config: MazeConfig, solution: str) -> set[tuple[int, int]]:
     return path_coords
 
 
-def display_maze(maze: Maze, config: MazeConfig = None, solution: str = None):
+def display_maze(
+    maze: Maze, config: MazeConfig, solution: Optional[str] = None
+) -> None:
+    """
+    Display a maze in the terminal with colored output.
+
+    Renders a maze grid with walls and paths, optionally showing the
+    solution path and special locations (entry and exit points). The
+    output uses color codes to distinguish between different elements.
+
+    Args:
+        maze (Maze): The maze object containing the grid structure
+            to display.
+        config (MazeConfig): Configuration object containing maze
+            metadata such as entry and exit coordinates.
+        solution (Optional[str]): Optional solution string representing
+            the path from entry to exit. If provided, the solution path
+            will be highlighted in the displayed maze. Defaults to None.
+
+    Returns:
+        None: Prints the formatted maze directly to standard output.
+    """
     path_coords = display_solve(config, solution)
     output = []
     output.append(Color.MOVE_HOME)
