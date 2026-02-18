@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Dict, Tuple, Set
 
 
-@dataclass(frozen=False)
+@dataclass
 class MazeConfig:
     """
     Holds the maze settings.
@@ -19,6 +19,7 @@ class MazeConfig:
     perfect: bool
     seed: Optional[int] = None
     algorithm: str = Algo.RECURSIVE
+    animate: bool = True
 
 
 def _parse_bool(value: str) -> bool:
@@ -84,51 +85,50 @@ def load_config(file_path: str) -> MazeConfig:
         raise ValueError(f"Missing mandatory keys: {', '.join(missing_keys)}")
 
     # 4. Validate data types and logic
-    try:
-        width = int(raw_data['WIDTH'])
-        height = int(raw_data['HEIGHT'])
+    width = int(raw_data['WIDTH'])
+    height = int(raw_data['HEIGHT'])
 
-        # Check min size
-        if width < 3 or height < 3:
-            raise ValueError(f"Maze size {width}x{height} too small.")
+    # Check min size
+    if width < 3 or height < 3:
+        raise ValueError(f"Maze size {width}x{height} too small.")
 
-        entry = _parse_coords(raw_data['ENTRY'])
-        exit_point = _parse_coords(raw_data['EXIT'])
-        perfect = _parse_bool(raw_data['PERFECT'])
-        output_file = raw_data['OUTPUT_FILE']
-        seed_val = raw_data.get('SEED', '').strip()
-        seed = int(seed_val) if seed_val else None
-        algo_val = raw_data.get('ALGORITHM', 'recursive').strip().lower()
+    entry = _parse_coords(raw_data['ENTRY'])
+    exit_point = _parse_coords(raw_data['EXIT'])
+    perfect = _parse_bool(raw_data['PERFECT'])
+    output_file = raw_data['OUTPUT_FILE']
+    seed_val = raw_data.get('SEED', '').strip()
+    seed = int(seed_val) if seed_val else None
+    algo_val = raw_data.get('ALGORITHM', 'recursive').strip().lower()
+    animate_val = raw_data.get('ANIMATE', 'true')
+    animate = _parse_bool(animate_val)
 
-        if algo_val not in [a.value for a in Algo]:
-            raise ValueError(f"Unknown algorithm: {algo_val}. Supported: "
-                             f"{list(Algo)}")
-        algorithm = algo_val
+    if algo_val not in [a.value for a in Algo]:
+        raise ValueError(f"Unknown algorithm: {algo_val}. Supported: "
+                         f"{list(Algo)}")
+    algorithm = algo_val
 
-        # Check if Entry/Exit are inside bounds
-        if not (0 <= entry[0] < width and 0 <= entry[1] < height):
-            raise ValueError(f"Entry {entry} is outside maze bounds.")
+    # Check if Entry/Exit are inside bounds
+    if not (0 <= entry[0] < width and 0 <= entry[1] < height):
+        raise ValueError(f"Entry {entry} is outside maze bounds.")
 
-        if not (0 <= exit_point[0] < width and 0 <= exit_point[1] < height):
-            raise ValueError(f"Exit {exit_point} is outside maze bounds.")
+    if not (0 <= exit_point[0] < width and 0 <= exit_point[1] < height):
+        raise ValueError(f"Exit {exit_point} is outside maze bounds.")
 
-        # Check that Entry is not Exit
-        if entry == exit_point:
-            raise ValueError(f"Entry and Exit cannot be the same: {entry}")
+    # Check that Entry is not Exit
+    if entry == exit_point:
+        raise ValueError(f"Entry and Exit cannot be the same: {entry}")
 
-        return MazeConfig(
-            width=width,
-            height=height,
-            entry=entry,
-            eexit=exit_point,  # Mapping local variable to class attribute
-            output_file=output_file,
-            perfect=perfect,
-            seed=seed,
-            algorithm=algorithm
-        )
-
-    except ValueError as e:
-        raise ValueError(f"Invalid Configuration: {e}")
+    return MazeConfig(
+        width=width,
+        height=height,
+        entry=entry,
+        eexit=exit_point,  # Mapping local variable to class attribute
+        output_file=output_file,
+        perfect=perfect,
+        seed=seed,
+        algorithm=algorithm,
+        animate=animate
+    )
 
 # So far everything's understood except the if not blocks in load_config().
 # good start so far and very clear code!

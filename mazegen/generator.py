@@ -1,6 +1,7 @@
 import os
 import time
 import random
+from typing import Optional
 from typing import List, Tuple
 from .maze import Maze
 from .config import MazeConfig
@@ -12,6 +13,7 @@ class MazeGenerator:
     def __init__(self, maze: Maze, config: MazeConfig) -> None:
         self.maze = maze
         self.config = config
+        self.status_msg = ""
 
         # 1. Seed for reproducibility
         if config.seed is not None:
@@ -23,30 +25,35 @@ class MazeGenerator:
             for _ in range(config.height)
         ]
 
-    def generate(self, animate: bool = False) -> None:
+    def generate(self, animate: bool = False) -> Optional[str]:
         """
         Main generation process:
         1. Draw '42' mask. 2. Carve maze. 3. Make imperfect (optional).
         """
+
+        warning_msg = None
+
         # 1. Attempt to draw "42" Mask
         if self.config.width >= 8 and self.config.height >= 6:
             self._draw_42()
         else:
-            print("⚠️ Map too small for '42' pattern. Skipping.")
+            warning_msg =  "Map too small for '42' pattern, The smallest suitable size is 8,6"
 
         start_x, start_y = self.config.entry
 
         # 2. Choose Algorithm
         if self.config.algorithm == Algo.PRIM:
+            self.status_msg = "Starting Prim's Algorithm..."
             self._generate_prims(start_x, start_y, animate)
         else:
-            print(f"Starting Recursive Backtracker from "
-                  f"{start_x},{start_y}...")
+            self.status_msg = f"Starting Recursive Backtracker from {start_x},{start_y}..."
             self._carve_passages(start_x, start_y, animate)
 
         # 3. Handle 'Perfect' constraint
         if not self.config.perfect:
             self._make_imperfect()
+
+        return warning_msg
 
     def _draw_42(self) -> None:
         """Draws the '42' pattern in the center using Wall.ALL."""
@@ -166,7 +173,7 @@ class MazeGenerator:
 
     def _make_imperfect(self) -> None:
         """Removes random walls to create loops (approx 5%)."""
-        print("Making maze imperfect (creating loops)...")
+        self.status_msg = "Making maze imperfect (creating loops)..."
         count = 0
         limit = (self.config.width * self.config.height) // 20
 
@@ -196,5 +203,5 @@ class MazeGenerator:
     def _animate_step(self) -> None:
         """Helper to handle animation frame update."""
         os.system('cls' if os.name == 'nt' else 'clear')
-        display_maze(self.maze, self.config)
+        display_maze(self.maze, self.config, msg=self.status_msg)
         time.sleep(0.025)

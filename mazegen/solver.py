@@ -32,15 +32,12 @@ class MazeSolver:
         # Put the starting point in the dictionary so we don't visit it twice
         came_from[(start_x, start_y)] = ((start_x, start_y), "")
 
-        print("Searching for path...")
-
         # 3. The Search Loop
         while queue:
             cx, cy = queue.popleft()  # Take the first cell in the queue
 
             # Have we reached the end?
             if (cx, cy) == (end_x, end_y):
-                print("✅ Path found! Reconstructing...")
                 return self._reconstruct_path(came_from, (start_x, start_y),
                                               (end_x, end_y))
 
@@ -76,7 +73,6 @@ class MazeSolver:
                         came_from[(nx, ny)] = ((cx, cy), direction_str)
 
         # If the queue empties and we haven't reached the end
-        print("No path found!")
         return "todo"
 
     def _reconstruct_path(self, came_from: Dict, start: Tuple[int, int],

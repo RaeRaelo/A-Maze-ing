@@ -55,7 +55,7 @@ def display_solve(
 
 
 def display_maze(
-    maze: Maze, config: MazeConfig, solution: Optional[str] = None
+    maze: Maze, config: MazeConfig, solution: Optional[str] = None, msg: str = ""
 ) -> None:
     """
     Display a maze in the terminal with colored output.
@@ -125,6 +125,8 @@ def display_maze(
             bottom_line += Color.PATH
     bottom_line += Color.WALL
     output.append(bottom_line + "\n")
+    if msg:
+        output.append(f"{Color.RESET}{msg}\n")
     print("".join(output))
 
 

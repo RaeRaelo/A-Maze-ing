@@ -7,7 +7,7 @@ from .visualization import display_maze, user_inputs
 from .maze import Maze
 from .generator import MazeGenerator
 from .solver import MazeSolver
-from .constants import cycle_colors
+from .constants import cycle_colors, Color
 
 
 def clear_screen():
@@ -15,69 +15,96 @@ def clear_screen():
 
 
 def main() -> None:
-    while True:
-        if len(sys.argv) != 2:
-            print("Usage: python3 -m mazegen.a_maze_ing config.txt")
-            sys.exit(1)
 
+    # 1. Check Arguments (Outside the loop)
+    if len(sys.argv) != 2:
+        print(f"{Color.RED_FG}Usage: python3 -m mazegen.a_maze_ing config.txt{Color.RESET}")
+        sys.exit(1)
+
+    config_path = sys.argv[1]
+
+    # Main Loop (For Regenerating)
+    while True:
         try:
-            config_path = sys.argv[1]
+            # 2. Load Config
             config = load_config(config_path)
 
-            # 1. Generate
+            # 3. Generate
             maze = Maze(config.width, config.height)
             gen = MazeGenerator(maze, config)
-            gen.generate(animate=True)
+            clear_screen()  # Clean start
+            gen_warning = gen.generate(animate=config.animate)  # Ctrl+C here is now caught below
 
-            # 2. Solve
+            # 4. Solve
             solver = MazeSolver(maze, config)
             solution = solver.solve()
 
-            # 3. Display (This calls his function)
+            final_msg = ""
+
+            if gen_warning:
+                final_msg += f"{Color.RED_FG}{gen_warning}{Color.RESET}\n"
+
+            if solution != "todo":
+                final_msg += "Path found! Reconstructing..."
+            else:
+                final_msg += "No path found!"
+
+            display_maze(maze, config, None, msg=final_msg)
+
+            # 5. Save
+            save_maze(config, maze, config.output_file, solution)
 
             show_solution = False
 
-            # 4. Save
-            save_maze(config, maze, config.output_file, solution)
-            print(f"Maze saved to {config.output_file}")
+            # Inner Loop (Interactive Menu)
+            while True:
 
-            try:
-                while True:
-                    if show_solution:
-                        display_maze(maze, config, solution)
-                    else:
-                        display_maze(maze, config, None)
+                # Draw Maze
+                if show_solution:
+                    display_maze(maze, config, solution)
+                else:
+                    display_maze(maze, config, None)
 
-                    choice = user_inputs()
+                print(f"\n{Color.GREEN_FG}Maze saved to {config.output_file}{Color.RESET}")
 
-                    if choice == "1":
-                        print("Regenerating...")
-                        break
+                # Get Input
+                choice = user_inputs()
 
-                    elif choice == "2":
-                        # Show just the maze (Solution = None)
-                        show_solution = not show_solution
+                if choice == "1":
+                    print("Regenerating...")
+                    break  # Break inner loop -> Back to start of outer loop
 
-                    elif choice == "3":
-                        theme_name = cycle_colors()
-                        print(f"Switched to Theme: {theme_name}")
-                        display_maze(maze, config, solution)
+                elif choice == "2":
+                    # Show just the maze (Solution = None)
+                    show_solution = not show_solution
 
-                    elif choice == "4":
-                        print("\nGoodbye! 👋")
-                        sys.exit()
+                elif choice == "3":
+                    theme_name = cycle_colors()
+                    print(f"Switched to Theme: {theme_name}")
+                    display_maze(maze, config, solution)
+                    # Loop will repeat and redraw with new colors
 
-                    else:
-                        print("Invalid option, try again.")
-            except KeyboardInterrupt:
-                print("\nExiting...")
-                sys.exit()
-            except EOFError:
-                print("\nExiting...")
-                sys.exit()
+                elif choice == "4":
+                    print("\nGoodbye! 👋")
+                    sys.exit(0)
+
+                else:
+                    print("Invalid option, try again.")
+
+            # --- Error Handling Section ---
+        except ValueError as e:
+            # Catch Config errors nicely (No Traceback)
+            print(f"\n{Color.RED_FG}Error: {e}{Color.RESET}")
+            sys.exit(1)
+
+        except (KeyboardInterrupt, EOFError):
+            # Catch Ctrl+C nicely at ANY point
+            print(f"\n\n{Color.RED_FG}Program interrupted by user. Goodbye!{Color.RESET}")
+            sys.exit(0)
 
         except Exception as e:
-            print(f"An exception occurred: {type(e).__name__} - {e}")
+            # Catch real bugs (With Traceback)
+            print(f"\n{Color.RED_FG}Unexpected Error: {e}{Color.RESET}")
             traceback.print_exc()
             sys.exit(1)
 

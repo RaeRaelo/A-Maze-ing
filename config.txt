@@ -1,10 +1,13 @@
 # Maze Configuration
-WIDTH=21
-HEIGHT=10
+WIDTH=15
+HEIGHT=14
 ENTRY=0,0
-EXIT=14,9
+EXIT=14,13
 OUTPUT_FILE=output_maze.txt
 PERFECT=true
+# true or false
 SEED=
 ALGORITHM=recursive
 # recursive or prim
+ANIMATE=false
+# true or false

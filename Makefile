@@ -26,7 +26,7 @@ install:
 
 run:
 	@echo "Running $(NAME)..."
-	$(PY_VENV) $(RUN_CMD) $(CONFIG)
+	$(PY_VENV) $(RUN_CMD) $(CONFIG) || true
 
 package:
 	@echo "Building distribution package..."
@@ -53,7 +53,7 @@ fclean: clean
 	@echo "Full cleanup (removing venv & dist)..."
 	rm -rf $(VENV)
 	rm -rf dist
-	rm -f maze_output.txt
+	rm output_maze.txt
 
 re: fclean all
 
