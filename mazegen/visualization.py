@@ -55,7 +55,8 @@ def display_solve(
 
 
 def display_maze(
-    maze: Maze, config: MazeConfig, solution: Optional[str] = None, msg: str = ""
+    maze: Maze, config: MazeConfig, solution: Optional[str] = None,
+    msg: str = ""
 ) -> None:
     """
     Display a maze in the terminal with colored output.

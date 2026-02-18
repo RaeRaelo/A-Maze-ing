@@ -18,7 +18,8 @@ def main() -> None:
 
     # 1. Check Arguments (Outside the loop)
     if len(sys.argv) != 2:
-        print(f"{Color.RED_FG}Usage: python3 -m mazegen.a_maze_ing config.txt{Color.RESET}")
+        print(f"{Color.RED_FG}Usage: python3 -m mazegen.a_maze_ing "
+              f"config.txt{Color.RESET}")
         sys.exit(1)
 
     config_path = sys.argv[1]
@@ -33,7 +34,8 @@ def main() -> None:
             maze = Maze(config.width, config.height)
             gen = MazeGenerator(maze, config)
             clear_screen()  # Clean start
-            gen_warning = gen.generate(animate=config.animate)  # Ctrl+C here is now caught below
+            gen_warning = gen.generate(animate=config.animate)
+            # Ctrl+C here is now caught below
 
             # 4. Solve
             solver = MazeSolver(maze, config)
@@ -65,7 +67,8 @@ def main() -> None:
                 else:
                     display_maze(maze, config, None)
 
-                print(f"\n{Color.GREEN_FG}Maze saved to {config.output_file}{Color.RESET}")
+                print(f"\n{Color.GREEN_FG}Maze saved to "
+                      f"{config.output_file}{Color.RESET}")
 
                 # Get Input
                 choice = user_inputs()
@@ -99,7 +102,8 @@ def main() -> None:
 
         except (KeyboardInterrupt, EOFError):
             # Catch Ctrl+C nicely at ANY point
-            print(f"\n\n{Color.RED_FG}Program interrupted by user. Goodbye!{Color.RESET}")
+            print(f"\n\n{Color.RED_FG}Program interrupted by user. "
+                  f"Goodbye!{Color.RESET}")
             sys.exit(0)
 
         except Exception as e:

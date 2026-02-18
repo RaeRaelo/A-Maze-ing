@@ -37,7 +37,8 @@ class MazeGenerator:
         if self.config.width >= 8 and self.config.height >= 6:
             self._draw_42()
         else:
-            warning_msg =  "Map too small for '42' pattern, The smallest suitable size is 8,6"
+            warning_msg = "Map too small for '42' pattern, The smallest "
+            "suitable size is 8,6"
 
         start_x, start_y = self.config.entry
 
@@ -46,7 +47,8 @@ class MazeGenerator:
             self.status_msg = "Starting Prim's Algorithm..."
             self._generate_prims(start_x, start_y, animate)
         else:
-            self.status_msg = f"Starting Recursive Backtracker from {start_x},{start_y}..."
+            self.status_msg = "Starting Recursive Backtracker from "
+            f"{start_x},{start_y}..."
             self._carve_passages(start_x, start_y, animate)
 
         # 3. Handle 'Perfect' constraint
