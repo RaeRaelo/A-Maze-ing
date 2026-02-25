@@ -15,7 +15,8 @@ def display_solve(
 
         config (MazeConfig): Configuration object containing maze
             properties, including the entry point coordinates.
-        solution (Optional[str]): A string of directional moves
+        solution (Optional[str])
+        : A string of directional moves
             ('N', 'S', 'E', 'W') representing the solution path.
             If None or "todo", returns only the entry point.
 
@@ -56,7 +57,7 @@ def display_solve(
 
 def display_maze(
     maze: Maze, config: MazeConfig, solution: Optional[str] = None,
-    msg: str = ""
+    msg: str = "", explored: Optional[Set[Tuple[int, int]]] = None
 ) -> None:
     """
     Display a maze in the terminal with colored output.
@@ -81,6 +82,9 @@ def display_maze(
     output = []
     output.append(Color.MOVE_HOME)
 
+    if explored is None:
+        explored = set()
+
     for y, row in enumerate(maze.grid):
         top_line = ""
         mid_line = ""
@@ -90,12 +94,22 @@ def display_maze(
             if cell & Wall.NORTH:
                 top_line += Color.WALL
             else:
-                top_line += Color.PATH
+                if (x, y) in path_coords and (x, y-1) in path_coords:
+                    top_line += Color.SOLUTION
+                elif (x, y) in explored and (x, y-1) in explored:
+                    top_line += Color.EXPLORED
+                else:
+                    top_line += Color.PATH
 
             if cell & Wall.WEST:
                 mid_line += Color.WALL
             else:
-                mid_line += Color.PATH
+                if (x, y) in path_coords and (x-1, y) in path_coords:
+                    mid_line += Color.SOLUTION
+                elif (x, y) in explored and (x-1, y) in explored:
+                    mid_line += Color.EXPLORED
+                else:
+                    mid_line += Color.PATH
 
             if (x, y) == config.entry:
                 mid_line += Color.START
@@ -103,6 +117,8 @@ def display_maze(
                 mid_line += Color.EXIT
             elif (x, y) in path_coords:
                 mid_line += Color.SOLUTION
+            elif (x, y) in explored:
+                mid_line += Color.EXPLORED
             elif cell == Wall.ALL:
                 mid_line += Color.LOGO
             else:
@@ -127,15 +143,28 @@ def display_maze(
     bottom_line += Color.WALL
     output.append(bottom_line + "\n")
     if msg:
-        output.append(f"{Color.RESET}{msg}\n")
+        output.append(f"{Color.RESET}{msg}{Color.CLEAR_LINE}\n")
+    else:
+        output.append(f"{Color.CLEAR_LINE}\n")
     print("".join(output))
 
 
-def user_inputs():
+def user_inputs(show_animation: bool, show_solution: bool):
+    animation_status = "ON" if show_animation else "OFF"
     print(f"\n{Color.RESET}=== A-Maze-ing ==={Color.CLEAR_LINE}")
     print(f"1. Re-generate a new maze{Color.CLEAR_LINE}")
     print(f"2. Show/Hide path from entry to exit{Color.CLEAR_LINE}")
     print(f"3. Rotate maze colors{Color.CLEAR_LINE}")
-    print(f"4. Quit{Color.CLEAR_LINE}")
-    print(f"{Color.CLEAR_LINE}", end="")
-    return (input("Choice? (1-4): "))
+
+    if show_solution:
+        print(f"4. Toggle animation ({animation_status}){Color.CLEAR_LINE}")
+        print(f"5. Quit{Color.CLEAR_LINE}")
+        choice = input(f"Choice? (1-5): {Color.CLEAR_LINE}")
+    else:
+        print(f"4. Quit{Color.CLEAR_LINE}")
+        choice = input(f"Choice? (1-4): {Color.CLEAR_LINE}")
+
+    if not show_solution and choice == "4":
+        return "5"  # Remap Quit to 5
+
+    return choice

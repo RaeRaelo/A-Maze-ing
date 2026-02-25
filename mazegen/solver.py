@@ -1,16 +1,20 @@
+import os
+import time
 from collections import deque
-from typing import Tuple, Dict
+from typing import Tuple, Dict, Set
 from .maze import Maze
 from .config import MazeConfig
 from .constants import Wall
+from .visualization import display_maze
 
 
 class MazeSolver:
     def __init__(self, maze: Maze, config: MazeConfig) -> None:
         self.maze = maze
         self.config = config
+        self.status_msg = ""
 
-    def solve(self) -> str:
+    def solve(self, animate: bool = False) -> str:
         """
         Solves the maze using BFS (Breadth First Search).
         Returns a string of directions (e.g., "SSENE...").
@@ -31,6 +35,8 @@ class MazeSolver:
 
         # Put the starting point in the dictionary so we don't visit it twice
         came_from[(start_x, start_y)] = ((start_x, start_y), "")
+
+        self.status_msg = "Searching for path (BFS)..."
 
         # 3. The Search Loop
         while queue:
@@ -72,8 +78,17 @@ class MazeSolver:
                         queue.append((nx, ny))
                         came_from[(nx, ny)] = ((cx, cy), direction_str)
 
+            if animate:
+                self._animate_step(set(came_from.keys()))
+
         # If the queue empties and we haven't reached the end
         return "todo"
+
+    def _animate_step(self, explored: Set[Tuple[int, int]]) -> None:
+        os.system('cls' if os.name == 'nt' else 'clear')
+        display_maze(self.maze, self.config,
+                     msg=self.status_msg, explored=explored)
+        time.sleep(0.01)
 
     def _reconstruct_path(self, came_from: Dict, start: Tuple[int, int],
                           end: Tuple[int, int]) -> str:

@@ -1,5 +1,6 @@
 import sys
 import os
+import time
 import traceback
 from .config import load_config
 from .output import save_maze
@@ -7,11 +8,21 @@ from .visualization import display_maze, user_inputs
 from .maze import Maze
 from .generator import MazeGenerator
 from .solver import MazeSolver
-from .constants import cycle_colors, Color
+from .constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
 
 
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
+
+
+def animate_solution(maze, config, solution):
+    if solution != "todo":
+        partial_sol = ""
+        for step in solution:
+            partial_sol += step
+            display_maze(maze, config, partial_sol,
+                         msg="Reconstructing path...")
+            time.sleep(VISUALIZATION_ANIMATION_SPEED)
 
 
 def main() -> None:
@@ -39,7 +50,7 @@ def main() -> None:
 
             # 4. Solve
             solver = MazeSolver(maze, config)
-            solution = solver.solve()
+            solution = solver.solve(animate=False)
 
             final_msg = ""
 
@@ -57,42 +68,55 @@ def main() -> None:
             save_maze(config, maze, config.output_file, solution)
 
             show_solution = False
+            show_animation = False
+            play_animation = False
+            status_message = ""
 
             # Inner Loop (Interactive Menu)
             while True:
+                clear_screen()
 
                 # Draw Maze
                 if show_solution:
-                    display_maze(maze, config, solution)
+                    if play_animation and show_animation:
+                        animate_solution(maze, config, solution)
+                        play_animation = False
+                    display_maze(maze, config, solution, msg=status_message)
                 else:
-                    display_maze(maze, config, None)
+                    display_maze(maze, config, None, msg=status_message)
 
                 print(f"\n{Color.GREEN_FG}Maze saved to "
                       f"{config.output_file}{Color.RESET}")
 
                 # Get Input
-                choice = user_inputs()
+                choice = user_inputs(show_animation, show_solution)
 
                 if choice == "1":
-                    print("Regenerating...")
+                    status_message = "Regenerating..."
                     break  # Break inner loop -> Back to start of outer loop
 
                 elif choice == "2":
                     # Show just the maze (Solution = None)
                     show_solution = not show_solution
+                    play_animation = True
+                    status_message = ""
 
                 elif choice == "3":
                     theme_name = cycle_colors()
-                    print(f"Switched to Theme: {theme_name}")
-                    display_maze(maze, config, solution)
-                    # Loop will repeat and redraw with new colors
+                    status_message = f"Switched to Theme: {theme_name}"
 
                 elif choice == "4":
+                    show_animation = not show_animation
+                    status_message = "Animation is now "
+                    f"{'ON' if show_animation else 'OFF'}"
+                    play_animation = True
+
+                elif choice == "5":
                     print("\nGoodbye! 👋")
                     sys.exit(0)
 
                 else:
-                    print("Invalid option, try again.")
+                    status_message = "Invalid option, try again."
 
             # --- Error Handling Section ---
         except ValueError as e:

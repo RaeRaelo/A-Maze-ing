@@ -39,16 +39,16 @@ class Color:
     # Foreground Colors (Text)
     RED_FG = "\033[31m"
     GREEN_FG = "\033[32m"
-
+    START = "\033[42m  \033[0m"
+    EXIT = "\033[41m  \033[0m"      # Red Block
     # Background Colors (The Blocks)
     # 40=Black, 41=Red, 42=Green, 44=Blue, 47=White
     # We use "  " (double space) with a background color to make a square block
-    WALL: str = "\033[47m  \033[0m"      # White Block
-    PATH: str = "\033[40m  \033[0m"      # Empty Block
-    START = "\033[42m  \033[0m"     # Green Block
-    EXIT = "\033[41m  \033[0m"      # Red Block
-    SOLUTION = "\033[44m  \033[0m"  # Blue Block
-    LOGO: str = "\033[100m  \033[0m"     # Bright Black Block
+    WALL: str = "\033[47m  \033[0m"
+    PATH: str = "\033[40m  \033[0m"
+    LOGO: str = "\033[100m  \033[0m"
+    SOLUTION: str = "\033[44m  \033[0m"
+    EXPLORED: str = "\033[43m  \033[0m"
     # Cursor Movement (For animation)
     MOVE_HOME = "\033[H"
     # Eraser for extra text
@@ -56,35 +56,70 @@ class Color:
 
 
 THEMES = [
-    # Theme 0: Classic (White Walls, Gray Logo)
     {
         "name": "Classic",
         "WALL": "\033[47m  \033[0m",      # White
         "PATH": "\033[40m  \033[0m",      # Black
-        "LOGO": "\033[100m  \033[0m"      # Dark Gray
+        "LOGO": "\033[100m  \033[0m",     # Gray
+        "SOLUTION": "\033[44m  \033[0m",  # Blue
+        "EXPLORED": "\033[43m  \033[0m",  # Yellow
+        "START": "\033[42m  \033[0m",     # Green
+        "EXIT": "\033[41m  \033[0m"       # Red
     },
-    # Theme 1: The Matrix (Green Walls, Dark Green Logo)
     {
         "name": "Matrix",
-        "WALL": "\033[42m  \033[0m",      # Green
-        "PATH": "\033[40m  \033[0m",      # Black
-        "LOGO": "\033[102m  \033[0m"      # Bright Green
+        "WALL": "\033[42m  \033[0m",       # Green
+        "PATH": "\033[40m  \033[0m",       # Black
+        "LOGO": "\033[32m  \033[0m",       # Dark Green
+        "SOLUTION": "\033[102m  \033[0m",  # Neon Green
+        "EXPLORED": "\033[100m  \033[0m",  # Faded Gray
+        "START": "\033[47m  \033[0m",      # White
+        "EXIT": "\033[41m  \033[0m"       # Bright Neon
     },
-    # Theme 2: Inferno (Red Walls, Yellow Path)
     {
         "name": "Inferno",
         "WALL": "\033[41m  \033[0m",      # Red
         "PATH": "\033[43m  \033[0m",      # Yellow
-        "LOGO": "\033[101m  \033[0m"      # Bright Red
+        "LOGO": "\033[101m  \033[0m",     # Bright Red
+        "SOLUTION": "\033[45m  \033[0m",  # Purple
+        "EXPLORED": "\033[41m░░\033[0m",   # Red Tint
+        "START": "\033[103m  \033[0m",    # Bright Yellow
+        "EXIT": "\033[40m  \033[0m"       # Black (Charred)
     },
-    # Theme 3: Ocean (Blue Walls, Cyan Path)
     {
         "name": "Ocean",
         "WALL": "\033[44m  \033[0m",      # Blue
         "PATH": "\033[46m  \033[0m",      # Cyan
-        "LOGO": "\033[104m  \033[0m"      # Bright Blue
+        "LOGO": "\033[104m  \033[0m",     # Bright Blue
+        "SOLUTION": "\033[47m  \033[0m",  # White
+        "EXPLORED": "\033[104m░░\033[0m",  # Light Blue Pulse
+        "START": "\033[45m  \033[0m",    # Bright Cyan
+        "EXIT": "\033[209m  \033[0m"       # Deep Blue
+    },
+    {
+        "name": "Synthwave",
+        "WALL": "\033[45m  \033[0m",       # Magenta
+        "PATH": "\033[44m  \033[0m",       # Blue
+        "LOGO": "\033[105m  \033[0m",      # Bright Pink
+        "SOLUTION": "\033[106m  \033[0m",  # Cyan
+        "EXPLORED": "\033[40m░░\033[0m",   # Dark
+        "START": "\033[214m  \033[0m",     # Neon Pink
+        "EXIT": "\033[104m  \033[0m"       # Neon Blue
+    },
+    {
+        "name": "Midnight",
+        "WALL": "\033[100m  \033[0m",     # Gray
+        "PATH": "\033[40m  \033[0m",      # Black
+        "LOGO": "\033[40m░░\033[0m",      # Shadow
+        "SOLUTION": "\033[47m  \033[0m",  # White
+        "EXPLORED": "\033[40m  \033[0m",  # Pure Black
+        "START": "\033[107m  \033[0m",    # Bright White
+        "EXIT": "\033[31m  \033[0m"       # Dim Red
     }
 ]
+
+# Speed of the animation (lower is faster)
+VISUALIZATION_ANIMATION_SPEED = 0.03
 
 _current_theme_idx = 0
 
@@ -101,7 +136,10 @@ def cycle_colors():
     Color.WALL = theme["WALL"]
     Color.PATH = theme["PATH"]
     Color.LOGO = theme["LOGO"]
-
+    Color.SOLUTION = theme.get("SOLUTION", "\033[44m  \033[0m")
+    Color.EXPLORED = theme.get("EXPLORED", "\033[43m  \033[0m")
+    Color.START = theme.get("START", "\033[42m  \033[0m")
+    Color.EXIT = theme.get("EXIT", "\033[41m  \033[0m")
     return theme["name"]
 
 
