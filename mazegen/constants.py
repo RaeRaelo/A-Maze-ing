@@ -39,8 +39,8 @@ class Color:
     # Foreground Colors (Text)
     RED_FG = "\033[31m"
     GREEN_FG = "\033[32m"
-    START = "\033[42m  \033[0m"
-    EXIT = "\033[41m  \033[0m"      # Red Block
+    START: str = "\033[42m  \033[0m"
+    EXIT: str = "\033[41m  \033[0m"      # Red Block
     # Background Colors (The Blocks)
     # 40=Black, 41=Red, 42=Green, 44=Blue, 47=White
     # We use "  " (double space) with a background color to make a square block
