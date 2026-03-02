@@ -96,6 +96,11 @@ def load_config(file_path: str) -> MazeConfig:
     exit_point = _parse_coords(raw_data['EXIT'])
     perfect = _parse_bool(raw_data['PERFECT'])
     output_file = raw_data['OUTPUT_FILE']
+    forbidden_files = ['makefile', 'config.txt', 'requirements.txt']
+    if output_file.lower() in forbidden_files or output_file.endswith('.py'):
+        raise ValueError("Security Error: Cannot overwrite critical project "
+                         f"file '{output_file}'. Please choose a different "
+                         "OUTPUT_FILE.")
     seed_val = raw_data.get('SEED', '').strip()
     seed = int(seed_val) if seed_val else None
     algo_val = raw_data.get('ALGORITHM', 'recursive').strip().lower()
