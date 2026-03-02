@@ -13,7 +13,7 @@ from .constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
 
 
 def clear_screen() -> None:
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system('clear')
 
 
 def animate_solution(maze: Maze, config: MazeConfig, solution: str) -> None:
