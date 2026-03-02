@@ -4,6 +4,7 @@ MYPY_FLAGS  =  --warn-return-any --warn-unused-ignores --ignore-missing-imports 
 RUN_CMD     = -m mazegen.a_maze_ing
 
 install:
+	pip install flake8 mypy
 	pip install -e .
 	@echo "Setup complete!"
 
@@ -18,7 +19,6 @@ lint:
 	python3 -m mypy $(MYPY_FLAGS) .
 
 clean:
-	@echo "Cleaning cache files..."
 	rm -rf dist
 	rm -rf __pycache__
 	rm -rf mazegen/__pycache__
