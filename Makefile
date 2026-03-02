@@ -5,6 +5,7 @@ PYTHON      = python3
 PIP         = $(VENV)/bin/pip
 PY_VENV     = $(VENV)/bin/python3
 CONFIG      = config.txt
+MYPY_FLAGS  =  --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 RUN_CMD     = -m mazegen.a_maze_ing
 
@@ -30,7 +31,7 @@ debug:
 
 lint:
 	$(PY_VENV) -m flake8 .
-	$(PY_VENV) -m mypy --ignore-missing-imports .
+	$(PY_VENV) -m mypy $(MYPY_FLAGS) .
 
 clean:
 	@echo "Cleaning cache files..."

@@ -149,7 +149,7 @@ def display_maze(
     print("".join(output))
 
 
-def user_inputs(show_animation: bool, show_solution: bool):
+def user_inputs(show_animation: bool, show_solution: bool) -> str:
     animation_status = "ON" if show_animation else "OFF"
     print(f"\n{Color.RESET}=== A-Maze-ing ==={Color.CLEAR_LINE}")
     print(f"1. Re-generate a new maze{Color.CLEAR_LINE}")

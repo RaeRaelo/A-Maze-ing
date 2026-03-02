@@ -3,6 +3,7 @@ import os
 import time
 import traceback
 from .config import load_config
+from .config import MazeConfig
 from .output import save_maze
 from .visualization import display_maze, user_inputs
 from .maze import Maze
@@ -11,11 +12,11 @@ from .solver import MazeSolver
 from .constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
 
 
-def clear_screen():
+def clear_screen() -> None:
     os.system('cls' if os.name == 'nt' else 'clear')
 
 
-def animate_solution(maze, config, solution):
+def animate_solution(maze: Maze, config: MazeConfig, solution: str) -> None:
     if solution != "todo":
         partial_sol = ""
         for step in solution:

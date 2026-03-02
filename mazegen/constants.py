@@ -124,7 +124,7 @@ VISUALIZATION_ANIMATION_SPEED = 0.03
 _current_theme_idx = 0
 
 
-def cycle_colors():
+def cycle_colors() -> str:
     """Cycles to the next color theme and updates the Color class."""
     global _current_theme_idx
 
