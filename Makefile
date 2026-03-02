@@ -14,7 +14,6 @@ RUN_CMD     = -m mazegen.a_maze_ing
 all: install run
 
 install:
-	pip install virtualenv
 	python3 -m virtualenv $(VENV)
 	$(PIP) install -r requirements.txt
 	$(PIP) install -e .
