@@ -73,17 +73,34 @@ We chose the Recursive Backtracker because it perfectly satisfies the requiremen
 ## Code Reusability
 ### What is reusable and how?
 The entire core logic of the project is highly reusable. We decoupled the logic from the visual terminal output by structuring the project as a standard Python package (`mazegen`).
-* **The `Maze` data structure, `MazeGenerator`, and `MazeSolver`** can be imported directly into any other Python application (like a 2D GUI game built with Pygame or a web backend).
-* **How to reuse:** After installing the package via `setup.py`, another developer can simply use:
+
+**How to use the module in your own project:**
+After installing the package via `pip` or `setup.py`, you can import and use the classes as follows:
+
 ```python
 from mazegen.maze import Maze
 from mazegen.generator import MazeGenerator
+from mazegen.solver import MazeSolver
+from mazegen.config import MazeConfig
 
-maze = Maze(20, 20)
+# 1. Pass custom parameters (e.g., size and seed)
+# Setting up a 20x20 maze with a specific seed for reproducibility
+config = MazeConfig(width=20, height=20, entry=(0,0), eexit=(19,19), seed=42)
+maze = Maze(config.width, config.height)
+
+# 2. Instantiate and use your generator
 gen = MazeGenerator(maze, config)
 gen.generate()
+
+# 3. Access the generated structure
+# The grid is accessible as a 2D list of integers (bitmasks)
+maze_structure = maze.grid 
+
+# 4. Access a solution
+solver = MazeSolver(maze, config)
+solution_path = solver.solve()
+print(f"Solution steps: {solution_path}")
 ```
-No terminal rendering code is forced upon the user of these modules.
 
 ## Team and Project Management
 * **Roles:** * **aryahi:** Focused on core algorithmic logic, bitwise operations for wall tracking, and implementing the BFS solver.

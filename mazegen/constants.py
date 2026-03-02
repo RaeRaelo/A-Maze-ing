@@ -119,7 +119,7 @@ THEMES = [
 ]
 
 # Speed of the animation (lower is faster)
-VISUALIZATION_ANIMATION_SPEED = 0.03
+VISUALIZATION_ANIMATION_SPEED = 0.01
 
 _current_theme_idx = 0
 

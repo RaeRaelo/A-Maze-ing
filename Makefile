@@ -25,6 +25,8 @@ run:
 
 package:
 	$(PYTHON) setup.py sdist bdist_wheel
+	cp dist/mazegen-*.whl .
+	cp dist/mazegen-*.tar.gz .
 
 debug:
 	$(PY_VENV) -m pdb -m mazegen.a_maze_ing $(CONFIG)
@@ -43,7 +45,7 @@ clean:
 	rm -f *.pyc
 
 fclean: clean
-	@echo "Full cleanup (removing venv & dist & output_maze.txt)..."
+	@echo "Full cleanup (removing venv & dist & other files)..."
 	rm -rf $(VENV)
 	rm -rf dist
 	rm output_maze.txt
