@@ -9,5 +9,5 @@ PERFECT=true
 SEED=
 ALGORITHM=recursive
 # recursive or prim
-ANIMATE=false
+ANIMATE=true
 # true or false

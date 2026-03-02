@@ -8,8 +8,7 @@ setup(
     packages=find_packages(),
     install_requires=[
         "flake8",
-        "mypy",
-        "Pillow"
+        "mypy"
     ],
     python_requires=">=3.10",
 )
