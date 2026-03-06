@@ -1,5 +1,4 @@
-from enum import IntFlag
-from enum import Enum
+from enum import IntFlag, Enum
 
 
 class Wall(IntFlag):

@@ -1,8 +1,7 @@
 import os
 import time
 import random
-from typing import Optional
-from typing import List, Tuple
+from typing import Optional, List, Tuple
 from .maze import Maze
 from .config import MazeConfig
 from .constants import Wall, Algo

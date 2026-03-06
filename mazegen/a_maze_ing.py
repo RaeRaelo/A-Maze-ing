@@ -2,8 +2,7 @@ import sys
 import os
 import time
 import traceback
-from .config import load_config
-from .config import MazeConfig
+from .config import load_config, MazeConfig
 from .output import save_maze
 from .visualization import display_maze, user_inputs
 from .maze import Maze

@@ -1,8 +1,7 @@
 import os
-from typing import Optional
+from typing import Optional, Dict, Tuple, Set
 from .constants import Algo
 from dataclasses import dataclass
-from typing import Dict, Tuple, Set
 
 
 @dataclass
