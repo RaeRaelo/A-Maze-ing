@@ -4,7 +4,7 @@ from collections import deque
 from typing import Tuple, Dict, Set
 from .maze import Maze
 from .config import MazeConfig
-from .constants import Wall
+from .constants import Wall, VISUALIZATION_ANIMATION_SPEED
 from .visualization import display_maze
 
 
@@ -85,10 +85,10 @@ class MazeSolver:
         return "todo"
 
     def _animate_step(self, explored: Set[Tuple[int, int]]) -> None:
-        os.system('cls' if os.name == 'nt' else 'clear')
+        os.system('clear')
         display_maze(self.maze, self.config,
                      msg=self.status_msg, explored=explored)
-        time.sleep(0.01)
+        time.sleep(VISUALIZATION_ANIMATION_SPEED)
 
     def _reconstruct_path(self, came_from: Dict, start: Tuple[int, int],
                           end: Tuple[int, int]) -> str:
