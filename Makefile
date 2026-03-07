@@ -3,13 +3,14 @@ CONFIG      = config.txt
 MYPY_FLAGS  =  --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 RUN_CMD     = -m mazegen.a_maze_ing
 
-install:
-	pip install flake8 mypy
-	pip install -e .
-	@echo "Setup complete!"
 
 run:
 	python3 $(RUN_CMD) $(CONFIG) || true
+
+install:
+	pip install flake8 mypy
+	pip install ./mazegen-1.0.0.tar.gz
+	@echo "Setup complete!"
 
 debug:
 	python3 -m pdb $(RUN_CMD) $(CONFIG)
@@ -25,6 +26,5 @@ clean:
 	rm -rf .mypy_cache
 	rm -rf *.egg-info
 	rm -rf build
-	rm output_maze.txt
 
 .PHONY: install run debug lint clean

@@ -2,13 +2,13 @@ import sys
 import os
 import time
 import traceback
-from .config import load_config, MazeConfig
-from .output import save_maze
-from .visualization import display_maze, user_inputs
-from .maze import Maze
-from .generator import MazeGenerator
-from .solver import MazeSolver
-from .constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
+from mazegen.config import load_config, MazeConfig
+from mazegen.output import save_maze
+from mazegen.visualization import display_maze, user_inputs
+from mazegen.maze import Maze
+from mazegen.generator import MazeGenerator
+from mazegen.solver import MazeSolver
+from mazegen.constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
 
 
 def clear_screen() -> None:
