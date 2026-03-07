@@ -8,7 +8,8 @@ from mazegen.visualization import display_maze, user_inputs
 from mazegen.maze import Maze
 from mazegen.generator import MazeGenerator
 from mazegen.solver import MazeSolver
-from mazegen.constants import cycle_colors, Color, VISUALIZATION_ANIMATION_SPEED
+from mazegen.constants import cycle_colors, Color
+from mazegen.constants import VISUALIZATION_ANIMATION_SPEED
 
 
 def clear_screen() -> None:
