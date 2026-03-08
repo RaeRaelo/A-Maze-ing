@@ -9,7 +9,7 @@ run:
 
 install:
 	pip install flake8 mypy
-	pip install ./mazegen-1.0.0.tar.gz
+	pip install ./mazegen.tar.gz
 	@echo "Setup complete!"
 
 debug:
