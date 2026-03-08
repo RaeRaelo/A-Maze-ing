@@ -103,15 +103,17 @@ generator = MazeGenerator(maze, config)
 # 3. Generate the Maze Structure
 generator.generate()
 
-# 4. Access the generated data
-# The grid is a 2D list (list of lists) containing integer bitmasks.
-maze_structure = maze.grid 
-
-# Example: Checking walls for a specific cell at (x=5, y=5)
-# You can import the Wall enum to safely check bitmasks using the '&' operator.
+# 4. Access the generated data safely
+# Instead of accessing the raw 2D array directly, use the built-in get_cell(x, y) method.
+# It automatically handles bounds-checking to prevent your game from crashing!
 from mazegen.constants import Wall
 
-cell_value = maze_structure[5][5]
+x = 5
+y = 5
+
+# Safely get the wall bitmask at (5, 5)
+cell_value = maze.get_cell(x, y)
+
 if cell_value & Wall.NORTH:
     print("There is a wall to the North!")
 if not (cell_value & Wall.EAST):
