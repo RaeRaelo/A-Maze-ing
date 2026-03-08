@@ -1,7 +1,7 @@
 NAME        = mazegen
 CONFIG      = config.txt
 MYPY_FLAGS  =  --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
-RUN_CMD     = -m a_maze_ing
+RUN_CMD     = a_maze_ing.py
 
 
 run:

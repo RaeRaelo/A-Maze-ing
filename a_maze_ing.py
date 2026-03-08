@@ -30,7 +30,7 @@ def main() -> None:
 
     # 1. Check Arguments (Outside the loop)
     if len(sys.argv) != 2:
-        print(f"{Color.RED_FG}Usage: python3 -m mazegen.a_maze_ing "
+        print(f"{Color.RED_FG}Usage: python3 a_maze_ing.py "
               f"config.txt{Color.RESET}")
         sys.exit(1)
 
