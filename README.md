@@ -122,8 +122,8 @@ if not (cell_value & Wall.EAST):
 
 ## Team and Project Management
 * **Roles:**
-  * **aryahi:** Focused on core algorithmic logic, bitwise operations for wall tracking, Packaging and implementing the BFS solver.
-  * **adahadda:** Focused on UI/UX, terminal rendering (ANSI graphics), Makefile automation, and error handling architecture.
+  * **HayRiX:** Focused on core algorithmic logic, bitwise operations for wall tracking, Packaging and implementing the BFS solver.
+  * **RaeRaelo:** Focused on UI/UX, terminal rendering (ANSI graphics), Makefile automation, and error handling architecture.
 * **Anticipated planning and evolution:** We initially planned to build a simple sequential script. However, as we progressed, we realized the need for modularity. We pivoted our plan to adapt a clean Model-View-Controller (MVC) approach, separating the grid data from the terminal visualizer.
 * **What worked well:** Pair programming was highly effective when debugging the complex bitmasking logic.
 * **What could be improved:** We initially spent too much time manually debugging terminal cursor issues (`\033[H`) before realizing we needed a dedicated display function. Better initial planning for the animation loop would have saved time.
