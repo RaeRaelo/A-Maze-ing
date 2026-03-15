@@ -67,10 +67,10 @@ ANIMATE=true
 
 ## Maze Generation Algorithm
 ### Chosen Algorithm
-We chose the **Recursive Backtracker** (Depth-First Search) as our primary generation algorithm. 
+We chose the **Iterative Backtracker** (Depth-First Search) as our primary generation algorithm. 
 
 ### Why this algorithm?
-We chose the Recursive Backtracker because it perfectly satisfies the requirement for a "Perfect Maze." It naturally creates long, winding, and complex corridors that are visually appealing and challenging to solve. From a technical standpoint, it is highly efficient to implement using a stack (or recursion) combined with bitmasking for walls, making the generation process extremely fast even for large grids.
+We chose the Iterative Backtracker because it perfectly satisfies the requirement for a "Perfect Maze." It naturally creates long, winding, and complex corridors that are visually appealing and challenging to solve. From a technical standpoint, it is highly efficient to implement using a stack (or recursion) combined with bitmasking for walls, making the generation process extremely fast even for large grids we also used iterative specifically to avoid python's recursive limit.
 
 ## Code Reusability (API Usage)
 
